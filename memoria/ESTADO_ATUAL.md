@@ -19,7 +19,7 @@ Raiz local: D:\Fabrica\03_PROVAS_E_SANDBOX\LABS_01.
 
 ## Infraestrutura
 D:\Fabrica é raiz única pretendida. ComfyUI em D:\ComfyUI. SSD externo D apresentou travamentos e erros relatados, causa não confirmada. Teste isolado de conexão e backup prioritário recomendados; resolução não informada.
-Drive: arquivamento híbrido já organizado. GitHub privado inicializado documentalmente nesta sessão. Código local e versões históricas integrais ainda precisam ser migrados.
+Drive: arquivamento híbrido já organizado. GitHub privado inicializado documentalmente nesta sessão. As três memórias históricas foram transcritas para memoria/gemini/historico e conferidas por leitura de retorno. Código local ainda precisa ser migrado.
 
 ## Próxima ação
 Verificar trabalho do FreeBuff e assistir às mecânicas. Corrigir por evidência, sem reiniciar estudo. Registrar resultado com autoria.
