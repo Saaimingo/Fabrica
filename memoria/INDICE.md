@@ -15,4 +15,9 @@ Comece por [ESTADO_ATUAL.md](ESTADO_ATUAL.md) e [AGENTS.md](../AGENTS.md).
 - [Mesa de Sincronização](https://drive.google.com/drive/folders/1glHk7Vw2Yf6yPWifWHqUkmkw-w4HpJGq)
 - [Ordens aprovadas](https://drive.google.com/drive/folders/1xOCcIyOv2H9ZMbnOqfYZ_kP1gDKKyjyl)
 
-As versões antigas são fontes históricas, não especificações atuais. Importação integral para Markdown pendente. Não apresentar resumos como documentos originais.
+As versões antigas são fontes históricas, não especificações atuais. As três transcrições textuais foram importadas e verificadas em [gemini/historico](gemini/historico/). Os Google Docs originais continuam sendo fonte para formatação e elementos não textuais. Não apresentar resumos como documentos originais.
+
+## Cópias históricas versionadas
+- [V1](gemini/historico/MEMORIA_PROJETO.md)
+- [V2](gemini/historico/MEMORIA_PROJETO_V2.md)
+- [V3](gemini/historico/MEMORIA_PROJETO_V3.md)
