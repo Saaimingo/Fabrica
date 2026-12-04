@@ -1,3 +1,25 @@
+# Estado atual — noite de 03 para 04/12/2026
+
+Autor: ChatGPT (Tubarão). Consolidação de relatos do fundador e FreeBuff/DeepSeek; sem auditoria direta do SSD ou do backup.
+
+## Checkpoint vigente — LABS 01 v0.4 e formação LABS 02
+
+Leia primeiro [checkpoint detalhado](chatgpt/2026-12-04_checkpoint_labs.md). Este checkpoint substitui as pendências de execução da etapa 01 descritas no histórico abaixo.
+
+- 16 mecânicas parametrizáveis; seis módulos, incluindo 15-motion.mjs, dist e bancada regenerados.
+- 58/58 testes reportados, exit 0. Correção de flexão excessiva articular, preservação de foot-lock e contato de maçaneta. Sem homologação visual da versão corrigida.
+- Snapshot v0.4.0-pre-refino preservado (55/55 reportados).
+- Curvas aplicadas a kick, notice_startle e wake_startle; 13 restantes. Avaliar visualmente pico 2,8× de wake_startle.
+- LABS 02: quatro repositórios clonados; Stick Motion estudado/aplicado. Editor de Curvas estudado pelo HTML local, aplicação parcial; IK analítico, biomecânica, física e princípios artísticos pendentes.
+- Formação: estudo → experimentação → demonstração → aplicação → registro. Skill global fabrica-animation proposta como pacote de conhecimento, runtime, mecânicas, receitas de composição e testes; ainda não homologada.
+- D: intermitente. Espelho reportado de 43 arquivos em G:\Meu Drive\FabricaHistoria\06_arquivo_e_backups\LABS_01_v0.4_2026-12-03\. Integridade e sincronização remota não verificadas independentemente.
+- Política recomendada: Drive patrimônio, GitHub código/memória, disco local saudável operação. A definição oficial da raiz ainda aguarda confirmação do fundador.
+
+## Próxima ação
+Abrir library/v0.4/docs/RETOMADA.md em D:\Fabrica\03_PROVAS_E_SANDBOX\LABS_01 ou localizar espelho no Drive se indisponível. Verificar integridade e usar área de trabalho saudável. Continuar disciplinas pendentes, provas integradas e comparação visual antes/depois; não aplicar curvas indiscriminadamente. Não iniciar episódios completos. Não declarar qualidade visual com base só nos números.
+
+## Histórico anterior (preservado; não usar pendências antigas como estado atual)
+
 # Estado atual — 2026-12-03
 
 Autor: ChatGPT (Tubarão), consolidação baseada nos relatos do fundador e do Codex. Não representa auditoria direta do SSD.
