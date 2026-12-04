@@ -3,7 +3,8 @@
 Comece por [ESTADO_ATUAL.md](ESTADO_ATUAL.md) e [AGENTS.md](../AGENTS.md).
 
 ## Registros por autoria
-- [ChatGPT](chatgpt/2026-12-03_consolidacao.md)
+- [ChatGPT — checkpoint LABS 03–04/12/2026](chatgpt/2026-12-04_checkpoint_labs.md) (mais recente)
+- [ChatGPT — consolidação inicial](chatgpt/2026-12-03_consolidacao.md)
 - [Gemini](gemini/README.md)
 - [Codex](codex/README.md)
 - [FreeBuff](freebuff/README.md)
