@@ -1,0 +1,46 @@
+# Fábrica de Histórias: cenários 2.5D por código + mecânica do Evan
+**05/12/2026 (Brasília) · Bancada LABS · V2 aprovada visualmente por Saimon**
+
+## Resultado e evidências
+
+- **Encontrado:** [Revideo 0.11.0](https://github.com/midrender/revideo), compositor programável em TypeScript. Permite montar um plano com formas e imagens, animar camadas e exportar por script. Não é um gerador de mundos pronto nem depende de difusão para desenhar esta cena.
+- **Integração executada:** [Stick Figure Studio, revisão 448879a](https://github.com/mariobilly/stick-figure-studio/tree/448879a), para esqueleto, atuação e figurino; **Revideo** para arte em camadas, objetos, paralaxe e composição final. Não migramos nem alteramos o motor da Fábrica. Tiled foi considerado, mas não entrou na prova: o pedido era dirigir a composição por código, sem editor manual.
+- **V1:** `Fabrica-Prova-Cenario-2_5D.mp4`. Provou encaixe entre personagem e cenário, mas o recorte do ator podia cortar o topo da cabeça. Não usar como referência de qualidade.
+- **V2:** `Fabrica-Evan-2_5D-V2-Sem-Recorte.mp4`, 1280 × 720, 8,04 s, 193 quadros no arquivo final, sem narração. Saimon conferiu e aprovou a V2 sem corte. O MP4 foi entregue no chat e está na [Biblioteca privada](https://chatgpt.com/library?file_id=libfile_87968a94663881918e89810b091ed787&account_id=personal); o binário não foi incluído neste commit.
+- **O que aparece:** Evan se aproxima em ¾, leva a mão à região da maçaneta, a folha abre, ele espia, cruza a frente da entrada e se agacha atrás do vaso. A cidade ao fundo se desloca mais devagar que a vegetação mais próxima. A cena foi encenada com posições e tempos compartilhados, não com simulação física de dobradiça, entrada em ambiente 3D ou colisão automática.
+- **Base já existente:** [26 ações, receitas de contato e teste da jaqueta no Stick Figure Studio](2026-12-05_stick_figure_studio_mecanica_cenario_figurino.md). A nova prova reaproveita a mecânica; não homologou as 26 ações em qualquer ambiente nem a geração de um episódio inteiro.
+
+## Como a bancada foi construída
+
+1. **Definir uma referência comum.** Usar coordenadas do palco com origem no canto superior esquerdo, X para a direita e Y para baixo. Na ficha da prova: palco 1280 × 720; chão em Y=586; folha da porta entre X=601 e X=778, topo Y=244; dobradiça visual à direita; maçaneta em Y=440; ponto de esconderijo perto de X=982. Fixar o tempo de abertura e o ponto do personagem antes de compor a câmera. Os pontos são dados desta cena, não valores universais.
+2. **Desenhar o cenário por código.** Um script JS escreveu SVGs usando retângulos, caminhos, elipses, gradientes e padrões repetidos. Saíram: céu e cidade; fachada, piso e vão; folha da porta; vaso e folhagem em arquivos separados; vegetação de primeiro plano. O vão é visível quando a folha se abre, porque os dois não foram achatados numa mesma imagem. Nenhuma IA de difusão foi usada.
+3. **Preparar e dirigir o Evan.** Executar os módulos originais do Studio em Node com Canvas (`@napi-rs/canvas@1.2.1`). Reusar os PNGs transparentes da jaqueta: tronco, manga e antebraço, ligados a `spine`, `upperArmL/R` e `lowerArmL/R`. Manter o rosto procedural e o perfil/¾. Encadear `walkTo`, `reach` na região da maçaneta, pose de espiar, segunda locomoção e agachamento. No agachamento, calcular a descida do quadril pelo tamanho da perna e travar os apoios dos pés com os pontos avaliados na posição de entrada.
+4. **Exportar a atuação sem cenário.** Para cada quadro, avaliar a pose no Studio e desenhar só o personagem num quadro transparente, com posição local ancorada ao chão. Empacotar os quadros num atlas PNG e gravar os X da atuação em JSON. O atlas é uma folha de quadros; o Revideo exibe apenas o quadro correspondente e usa o X original para posicionar o ator. Não usar MP4 opaco do ator como intermediário.
+5. **Compor no Revideo.** Carregar os SVGs e o atlas em uma cena `makeScene2D`. Ordem de trás pra frente na V2: horizonte → fachada/piso/vão → folha animada → folhagem do vaso → Evan → corpo do vaso → vegetação próxima. Animar a largura aparente da folha em torno da borda da dobradiça; o alvo do braço no Studio vem da mesma curva de abertura. Aplicar o mesmo deslocamento à fachada, ao ator e aos objetos com que ele interage; deslocar o horizonte a 0,24× e o primeiro plano a 1,65× nesta prova. Isso cria profundidade sem tirar a mão da porta ou os pés do chão.
+6. **Renderizar e conferir a entrega.** Com Node, Revideo 0.11.0, Chromium e FFmpeg, chamar `renderVideo` apontando para o projeto TypeScript, sem abrir editor. A composição gerou o vídeo visual. Nesta bancada, a etapa final que tentava adicionar silêncio falhou com `Input format lavfi is not available`; como a prova era muda, remultiplexamos somente o vídeo já renderizado, sem recodificar: `ffmpeg -i <intermediario.mp4> -map 0:v:0 -c copy -movflags +faststart <entrega.mp4>`. Conferir o MP4 com `ffprobe` e com quadros decodificados. **Separar as contagens:** 240 quadros preparados e validados no ator, 193 no MP4. Para produção, validar a duração e a cadência pedidas contra o resultado decodificado; a prova não homologou a correspondência de 1:1 na exportação.
+   
+### O erro visual e a regra que evita repetir
+
+A V1 usava uma célula de **280 × 325** por pose. Em certas poses, o topo da cabeça podia ultrapassar essa área e ser truncado no atlas, independentemente de haver espaço no enquadramento final. A V2 abriu a célula para **352 × 410**, preservando a âncora do chão, e mediu os pixels não transparentes em **todos os 240 quadros**. Menor folga superior: **64 px**; menor folga a qualquer borda: **10 px**. A folhagem do vaso também foi separada e colocada atrás do Evan para não parecer que cortava seu rosto antes do agachamento. A ocultação pelo corpo do vaso continua intencional.
+
+**Trava de entrega:** antes de compor, calcular a caixa dos pixels com alfa > 0 de cada quadro. Reprovar quadro vazio ou com margem insuficiente em qualquer borda; recalibrar a área e renderizar de novo. O limiar de rejeição do teste foi < 5 px, não uma folga universal de produção. A margem precisa respeitar cabelos, mangas, mãos, pés, adereços e poses extremas. Depois conferir o arquivo final em velocidade normal e por quadros: enquadramento, chão/pés, objeto reagindo no tempo certo, ocultação intencional e ausência de recorte acidental. Nomear e entregar a versão correta somente depois disso.
+
+## Contrato para a futura skill global de design
+
+A IA recebe a **ficha da tomada**. Ela escolhe, monta ou reaproveita peças do cenário e devolve arte em camadas e as posições de interação. O sistema de movimentos lê as mesmas posições. A ficha é a fonte comum; não distribuir prompts soltos que possam inventar chão, câmera ou porta diferentes. Esta é uma especificação de partida, não uma skill instalada.
+
+| Entrada da ficha | O que o agente de design devolve ou respeita |
+| --- | --- |
+| Identidade da locação, estilo, hora/luz e referência de continuidade | Mesmo cenário versionado entre tomadas. Mudanças em arte e iluminação devem ser explícitas. |
+| Câmera e enquadramento, área útil, duração e taxa de quadros | Camadas com margem para o movimento de câmera, ordem de desenho e profundidade; não cortar as partes móveis de um personagem. |
+| Ação e objetos relevantes | Chão, pontos de parada, alcance e passagem, máscara de ocultação, pivô e estados dos objetos. Porta que abre precisa de folha separada do vão; um objeto meramente decorativo pode ficar incorporado ao fundo. |
+| Tipo de saída: estática ou animada | Imagem de referência/uso direto ou cena montada com as mesmas camadas e objetos. Nunca gerar duas locações incompatíveis para a mesma sequência. |
+| Continuidade de entrada e saída | Estado da porta, lugar/orientação do personagem e enquadramento reconciliados com a tomada anterior e a próxima. |
+
+Receita de direção: **planejar → reaproveitar ou montar camadas → marcar posições de interação → escolher variante estática/animada → compor → validar**. Exemplos da régua: “a mão chega perto da maçaneta e a porta abre junto” passa; “o braço aponta para o meio da porta e ela abre sozinha” não passa. Não exigir animação dos dedos nem contato no pixel em plano curto se a leitura funciona.
+
+### O ganho novo: estático e animado com o mesmo cenário
+
+**O mesmo pacote de cenário pode alimentar os dois tipos de tomada.** Para um plano estático, congelar câmera, luz e estado dos objetos e exportar um quadro em PNG, com ou sem personagem conforme o roteiro. Para um plano animado, reusar o mesmo pacote e acrescentar movimento de câmera, ator ou objetos. Não achatar o arquivo-mestre: guardar SVGs/camadas e o manifesto, mesmo quando a entrega da tomada for só PNG. Assim um plano aberto parado e um plano de ação podem compartilhar a mesma fachada, luz e porta sem a rua mudar de desenho entre cortes.
+
+A composição em movimento foi testada. **A saída estática dedicada e a continuidade entre várias tomadas ainda não foram testadas como fluxo da Fábrica.** Próxima validação recomendada: usar a mesma locação para um PNG de estabelecimento, uma tomada animada de interação e uma tomada seguinte que herde o estado da porta e a posição do Evan; só depois empacotar o fluxo como skill global.
