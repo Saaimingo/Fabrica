@@ -8,6 +8,8 @@
 - [Clipes, personagens e cadastro de peças](https://github.com/mariobilly/stick-figure-studio/blob/448879a/js/library.js) · [Ações](https://github.com/mariobilly/stick-figure-studio/blob/448879a/js/actions.js) · [Esqueleto](https://github.com/mariobilly/stick-figure-studio/blob/448879a/js/rig.js)
 - [Checkpoint anterior do LABS](2026-12-04_checkpoint_labs.md). Stick Figure Studio não é o Stick Motion estudado ali, nem o PySpine em Python. O PySpine foi consultado, mas não foi usado para produzir estes vídeos.
 
+**Continuação da bancada:** [Revideo 2.5D + Stick Figure Studio, prova do Evan V2 aprovada](2026-12-05_revideo_cenarios_2_5d_integracao_evan.md). O registro inclui arquitetura de camadas, correção do recorte da cabeça e contrato inicial da skill de design.
+
 ## 1. Evidências e catálogo
 
 | Evidência | Arquivo entregue no chat de Gepetto | O que demonstra |
